@@ -14,15 +14,26 @@ export default function Projects() {
               PORTFOLIO / 2026
             </span>
             <h2 className="font-display text-on-surface mb-8 text-[3.5rem] font-extrabold leading-[1.1] tracking-tight md:text-[4.5rem] lg:text-[5.5rem]">
-              Engineering logic <br />
-              into digital structures.
+              Selected projects
             </h2>
             <p className="font-sans text-on-surface-variant max-w-xl text-lg leading-relaxed">
-              A selection of software, AI, data, and systems projects spanning
-              product engineering, research, and practical experimentation.
+              My work spans identity management, software engineering and applied machine learning.
             </p>
           </div>
         </div>
+        <article className="mt-12 rounded-xl bg-surface-container-low p-6 md:p-10">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">Featured home lab</p>
+          <h3 className="mt-4 font-display text-3xl font-bold text-on-surface">Northstar: Finding access left behind after offboarding</h3>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-on-surface-variant">
+            In a simulated termination, the Oracle account was disabled, but the Active Directory account stayed active and retained its HR group membership.
+          </p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-on-surface-variant">
+            I connected SailPoint IdentityIQ to Windows Server 2025 over LDAPS, imported 8 accounts and 4 groups, and verified one employee ID match against the HR feed. The connector exposed the remaining access. Automated removal from Active Directory is still planned.
+          </p>
+          <a className="mt-6 inline-block font-semibold text-primary underline underline-offset-4" href="https://github.com/dipteshhh/enterprise-iam-lifecycle-lab/blob/main/active-directory/identityiq-ldaps.md">
+            Read the Northstar case study on GitHub
+          </a>
+        </article>
       </section>
 
       {/* Projects Grid Section */}
