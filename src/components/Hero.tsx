@@ -19,7 +19,7 @@ export default function Hero() {
         <div className="mb-6">
           <span className="inline-flex items-center gap-2 font-sans text-[0.75rem] tracking-[0.1rem] uppercase text-on-surface-variant font-semibold">
             <span className="inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-            Seeking New-Grad Opportunities
+            Open to IAM and IT support roles
           </span>
         </div>
 
@@ -33,17 +33,16 @@ export default function Hero() {
           <div className="mb-8 flex items-center gap-3">
             <div className="h-px w-8 bg-primary" />
             <p className="font-sans text-[0.75rem] font-bold uppercase tracking-[0.15em] text-primary">
-              University of Toledo &bull; B.S. Computer Science &bull; Graduating Summer 2026
+              University of Toledo &bull; B.S. Computer Science &bull; 2026 &bull; Cum Laude
             </p>
           </div>
 
           <h2 className="font-display text-xl font-medium leading-relaxed text-on-surface-variant md:text-2xl mb-10">
-            New-grad software engineer focused on{" "}
+            I focus on{" "}
             <span className="text-primary font-semibold italic">
-              backend systems, applied AI, and data-driven products
-            </span>
-            &mdash;with experience across product engineering, ML research, and
-            network security.
+              identity and access management
+            </span>{" "}
+            and IT support. In my home lab, I use SailPoint and Active Directory to test how employees get access and what happens when they leave.
           </h2>
 
           <div className="flex flex-wrap gap-4">
@@ -79,9 +78,9 @@ export default function Hero() {
           </h3>
           <div className="flex flex-col gap-1">
             {[
-              "Software Engineering",
-              "Applied AI / Machine Learning",
-              "Backend and Data Systems",
+              "SailPoint IdentityIQ and Active Directory",
+              "Windows troubleshooting and remote support",
+              "Software engineering and applied AI",
             ].map((skill) => (
               <div
                 key={skill}
@@ -98,17 +97,9 @@ export default function Hero() {
 
         <div className="bg-surface-container-highest relative overflow-hidden rounded-xl p-6 transition-shadow hover:shadow-ambient">
           <div className="bg-primary absolute left-0 top-0 h-full w-1" />
-          <code className="text-on-surface-variant block font-mono text-sm leading-relaxed">
-            <span className="text-primary">const</span> engineer = {"{"}
-            <br />
-            &nbsp;&nbsp;focus: <span className="text-primary-container">&quot;Software + AI + Data&quot;</span>,
-            <br />
-            &nbsp;&nbsp;building: <span className="text-primary-container">&quot;Practical Systems&quot;</span>,
-            <br />
-            &nbsp;&nbsp;status: <span className="text-primary-container">&quot;Graduating Summer 2026&quot;</span>
-            <br />
-            {"}"};
-          </code>
+          <p className="text-xs uppercase tracking-widest font-bold text-primary">Microsoft Applied Skills</p>
+          <p className="mt-3 font-display text-xl font-semibold text-on-surface">Administer Active Directory Domain Services</p>
+          <p className="mt-2 text-sm text-on-surface-variant">Earned December 2026</p>
         </div>
       </div>
     </section>
