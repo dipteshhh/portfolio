@@ -8,8 +8,8 @@ export default function Hero() {
       <div className="portfolio-shell">
         <div className="hero-grid">
           <div className="hero-intro">
-            <h1 id="home-title">{profile.name}</h1>
-            <p className="hero-focus">Identity &amp; Access Management</p>
+            <p className="eyebrow hero-name">{profile.name}</p>
+            <h1 id="home-title">Identity &amp; Access<br className="hero-break" /> Management<span>.</span></h1>
             <p className="hero-summary">
               University of Toledo computer science graduate. I build identity lifecycle workflows in SailPoint IdentityIQ, administer Active Directory in the lab, and help users troubleshoot technical issues.
             </p>
