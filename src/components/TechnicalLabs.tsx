@@ -4,50 +4,54 @@ const labs = [
   {
     title: "Enterprise IAM Lifecycle Lab",
     category: "Independent lab",
-    summary: "Simulate onboarding and offboarding for Northstar Health, a fictional organization using synthetic employee records.",
+    summary: "I built and tested onboarding and offboarding workflows for a fictional employer using synthetic HR records and an Oracle target.",
+    tech: ["SailPoint IdentityIQ", "Oracle", "Java / BeanShell", "Tomcat", "MySQL"],
     details: [
-      ["Implementation", "Deployed IdentityIQ on Tomcat with MySQL, mapped HR attributes and correlated accounts. Joiner and Leaver workflows use roles and direct grants to manage Oracle access."],
-      ["Verification", "Oracle Create and Modify have captured evidence. Joiner and the primary Leaver paths are owner-reported. The final no-account Leaver path awaits retest, and Mover remains planned."],
+      ["Implementation", "I deployed IdentityIQ on Tomcat with MySQL, mapped HR attributes and correlated accounts. The lifecycle workflows use roles and direct grants to manage Oracle access."],
+      ["Verification", "I tested account locking, business-role removal and direct grant removal in the Leaver workflow. I documented separate Oracle Create and Modify tests with request outcomes and database readback."],
     ],
-    links: [["Captured Oracle tests", iamLinks.captured], ["Lifecycle status", iamLinks.status]],
+    links: [["Oracle request outcomes", iamLinks.oracleRequests], ["Database readback", iamLinks.oracleReadback], ["Lifecycle test scope", iamLinks.status]],
   },
   {
     title: "Northstar Active Directory",
     category: "Independent lab",
-    summary: "Test whether a small help desk can administer accounts and keep users signing in during a domain controller outage.",
+    summary: "I built a two-controller Windows Server 2025 domain and tested whether users could still sign in and help-desk staff could reset passwords during a controller outage.",
+    tech: ["Windows Server 2025", "AD DS", "DNS", "Group Policy", "PowerShell", "VMware"],
     details: [
-      ["Implementation", "Two Windows Server 2025 domain controllers with AD-integrated DNS, global catalog and FSMO roles, plus domain-joined Windows clients. Delegated password resets and tested Group Policy and file access."],
-      ["Verification", "Fresh sign-in and delegated resets worked during a planned outage in owner-reported tests. Recovery checks reported zero failures after a DNS-related replication issue was resolved."],
+      ["Implementation", "I set up AD-integrated DNS, global catalog and FSMO roles, joined Windows clients, and tested password-reset delegation, Group Policy and shared-folder access."],
+      ["Verification", "I confirmed fresh sign-in and delegated password resets while DC01 was offline."],
     ],
     links: [["AD architecture", iamLinks.adArchitecture], ["Access and resilience checks", iamLinks.adTests]],
   },
   {
     title: "Northstar Directory Integration",
     category: "Independent lab · Dec 2026",
-    summary: "A simulated leaver had a disabled Oracle account but an active AD account that still belonged to an HR group. Reading directory access in IdentityIQ exposed the gap.",
+    summary: "I found an offboarding gap after importing AD access into IdentityIQ. A terminated test employee still had an active AD account and HR group membership after Oracle access was disabled.",
+    tech: ["IdentityIQ", "Active Directory", "LDAPS", "AD CS", "Java truststore"],
     details: [
-      ["Implementation", "Connected IdentityIQ to Windows Server 2025 over LDAPS using an enterprise CA and a Java truststore for Tomcat. Resolved bind and Java module-access errors that interrupted aggregation."],
-      ["Verification", "The lab write-up reports eight accounts and four groups imported, with one HR employee-ID match and its group membership checked. These are owner-reported observations. AD provisioning and automated removal remain planned."],
+      ["Implementation", "I connected IdentityIQ to Windows Server 2025 over LDAPS using an enterprise CA and a Java truststore for Tomcat. I resolved bind and Java module-access errors that interrupted aggregation."],
+      ["Verification", "I imported eight accounts and four groups, then checked one HR employee-ID match and its group membership. The integration read directory access. The case study records the remediation work still open."],
     ],
     links: [["Read the LDAPS case study", iamLinks.ldaps]],
   },
   {
     title: "Microsoft Entra ID",
     category: "Cloud identity practice",
-    summary: "Explore cloud access policy and how an identity governance connector communicates with a tenant.",
+    summary: "I tested Conditional Access policies and reviewed sign-in logs to diagnose access denials in an Entra tenant.",
+    tech: ["Microsoft Entra ID", "Conditional Access", "MFA", "Sign-in logs"],
     details: [
-      ["Implementation", "The résumé describes practicing with users, dynamic groups, sign-in logs and Conditional Access. The IdentityIQ repo documents reported connector connectivity and schema inspection."],
-      ["Verification", "End-to-end Entra provisioning, licensing and hybrid sync remain unverified. Tenant configuration and sign-in results are unavailable for public review."],
+      ["Implementation", "I created users and dynamic groups, assigned roles, and tested policies for phishing-resistant MFA and blocking legacy authentication."],
+      ["Verification", "I separately checked IdentityIQ connector connectivity and inspected the account schema. The connector notes record the scope of that check."],
     ],
     links: [["Entra connector notes", iamLinks.entra]],
   },
   {
     title: "Windows & IT Support",
     category: "Independent practice",
-    summary: "Practice endpoint troubleshooting, account support and workstation handoff.",
+    summary: "I restored missing printers by restarting the Print Spooler and checked that migrated files were accessible on a replacement workstation.",
+    tech: ["Windows 11", "Print Spooler", "Quick Assist"],
     details: [
-      ["Implementation", "The résumé describes reproducing missing printers by stopping the Print Spooler, practicing data migration and testing remote assistance with Quick Assist."],
-      ["Verification", "The résumé reports that printers reappeared after restarting the service and that migrated data was accessible on the replacement workstation."],
+      ["Implementation", "I reproduced the missing-printer issue by stopping the Print Spooler, checked a backup before migrating user data, and tested remote assistance with Quick Assist."],
     ],
     links: [],
   },
@@ -67,6 +71,9 @@ export default function TechnicalLabs() {
             <p className="eyebrow">{lab.category}</p>
             <h3>{lab.title}</h3>
             <p>{lab.summary}</p>
+            <ul className="project-tags" aria-label="Technologies used">
+              {lab.tech.map((tech) => <li className="chip" key={tech}>{tech}</li>)}
+            </ul>
             <details>
               <summary>Implementation and evidence</summary>
               <dl>{lab.details.map(([label, value]) => (
@@ -83,9 +90,12 @@ export default function TechnicalLabs() {
           <h3>Restoring AD replication after an outage</h3>
           <dl>
             <div><dt>Symptom</dt><dd>After DC01 returned, replication failed with error 8524. During the outage, fresh sign-in and delegated password resets had continued through the remaining controller.</dd></div>
-            <div><dt>Diagnosis and recovery</dt><dd>The lab traced the replication error to DNS lookup failure. After troubleshooting name resolution, the controllers were resynchronized.</dd></div>
-            <div><dt>Verification</dt><dd>The recovery check showed zero failures as reported by the lab owner. Fresh post-cleanup replication output has not been published.</dd></div>
+            <div><dt>Diagnosis and recovery</dt><dd>I traced the replication error to DNS resolution and resynchronized the controllers after resolving it.</dd></div>
+            <div><dt>Verification</dt><dd>I checked replication after resynchronizing the controllers. The recovery check reported zero failures.</dd></div>
           </dl>
+          <ul className="project-tags" aria-label="Technologies used">
+            {["AD DS", "DNS", "Repadmin"].map((tech) => <li className="chip" key={tech}>{tech}</li>)}
+          </ul>
           <div className="link-row">
             <a className="text-link" href={iamLinks.adTests}>Read the validation record <span aria-hidden="true">↗</span></a>
             <a className="text-link" href={iamLinks.recovery}>Oracle reconciliation case <span aria-hidden="true">↗</span></a>

@@ -4,6 +4,7 @@ export const profile = {
   email: "dthakur@rockets.utoledo.edu",
   github: "https://github.com/dipteshhh",
   linkedin: "https://www.linkedin.com/in/diptesh-shahi-thakuri-5642b624b/",
+  resumePdf: "/Thakuri_Diptesh_Resume.pdf",
 };
 
 export const experience = [
@@ -36,12 +37,14 @@ export const experience = [
   },
 ];
 
+export const microsoftAdCredential = {
+  title: "Administer Active Directory Domain Services",
+  detail: "Microsoft Applied Skills (APL-1008) · Dec 2026",
+  href: "https://learn.microsoft.com/en-us/users/thakuridiptesh-4702/credentials/eff1b3345db18c9d",
+};
+
 export const credentials = [
-  {
-    title: "Administer Active Directory Domain Services",
-    detail: "Microsoft Applied Skills (APL-1008) · Dec 2026",
-    href: "https://learn.microsoft.com/en-us/users/thakuridiptesh-4702/credentials/eff1b3345db18c9d",
-  },
+  microsoftAdCredential,
   {
     title: "Identity Security Leader",
     detail: "SailPoint credential · Nov 2026",
