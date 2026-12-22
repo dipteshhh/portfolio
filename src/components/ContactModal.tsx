@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { profile } from "@/data/profile";
 
-const EMAIL = "dthakur@rockets.utoledo.edu";
+const EMAIL = profile.email;
 
 export default function ContactModal() {
   const [open, setOpen] = useState(false);
@@ -66,6 +67,7 @@ export default function ContactModal() {
   return (
     <dialog
       ref={dialogRef}
+      aria-labelledby="contact-title"
       onClick={(e) => {
         if (e.target === dialogRef.current) closeModal();
       }}
@@ -102,7 +104,7 @@ export default function ContactModal() {
                   <span className="font-sans text-[0.75rem] font-bold uppercase tracking-[0.15em] text-primary">
                     Get in Touch
                   </span>
-                  <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-on-surface">
+                  <h2 id="contact-title" className="font-display mt-2 text-3xl font-extrabold tracking-tight text-on-surface">
                     Send me a message
                   </h2>
                   <p className="mt-3 font-sans text-sm leading-relaxed text-on-surface-variant">
@@ -205,9 +207,9 @@ export default function ContactModal() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="font-display text-2xl font-bold text-on-surface">
+                <h2 id="contact-title" className="font-display text-2xl font-bold text-on-surface">
                   Email client opened
-                </h3>
+                </h2>
                 <p className="mt-3 max-w-xs font-sans text-sm leading-relaxed text-on-surface-variant">
                   Your message has been prepared. Just hit send in your email client to deliver it.
                 </p>

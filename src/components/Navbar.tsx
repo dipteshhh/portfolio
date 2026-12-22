@@ -1,194 +1,95 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { openContactModal } from "./ContactModal";
+import { useEffect, useRef, useState } from "react";
+import ContactButton from "./ContactButton";
 
-const NAV_LINKS = [
-  { label: "Home", href: "/#hero", sectionId: "hero" },
-  { label: "Experience", href: "/#experience", sectionId: "experience" },
-  { label: "Projects", href: "/#projects", sectionId: "projects" },
-  { label: "Research", href: "/#research", sectionId: "research" },
+const sections = [
+  ["hero", "Home"],
+  ["labs", "Technical Labs"],
+  ["projects", "Software Projects"],
+  ["experience", "Experience"],
+  ["credentials", "Credentials & Education"],
+  ["research", "Research"],
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const isHome = pathname === "/";
+  const [active, setActive] = useState("hero");
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!isHomePage) {
-      return;
-    }
-
-    const sectionIds = NAV_LINKS.map((link) => link.sectionId);
-    let ticking = false;
-
-    const updateActiveSection = () => {
-      const sections = sectionIds
-        .map((id) => document.getElementById(id))
-        .filter((element): element is HTMLElement => element !== null);
-
-      if (sections.length === 0) {
-        return;
+    if (!isHome) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let section = "hero";
+      for (const [id] of sections) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= 112) section = id;
       }
-
-      const activationOffset = Math.max(140, window.innerHeight * 0.18);
-      const activationLine = window.scrollY + activationOffset;
-      const orderedSections = sections
-        .map((section) => ({
-          id: section.id,
-          top: section.getBoundingClientRect().top + window.scrollY,
-        }))
-        .sort((a, b) => a.top - b.top);
-
-      let nextActiveSection = orderedSections[0].id;
-
-      for (const section of orderedSections) {
-        if (section.top <= activationLine) {
-          nextActiveSection = section.id;
-          continue;
-        }
-
-        break;
-      }
-
-      setActiveSection((current) =>
-        current === nextActiveSection ? current : nextActiveSection
-      );
+      setActive(section);
     };
-
-    const requestUpdate = () => {
-      if (ticking) {
-        return;
-      }
-
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        updateActiveSection();
-        ticking = false;
-      });
-    };
-
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    updateActiveSection();
-
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
-  }, [isHomePage]);
+  }, [isHome]);
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    const theme = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = theme;
+    try { localStorage.setItem("portfolio-theme", theme); } catch {}
+  }
+
+  function focusSection(id: string) {
+    setOpen(false);
+    if (!isHome) return;
+    requestAnimationFrame(() => {
+      const heading = document.getElementById(id)?.querySelector<HTMLElement>("h1, h2");
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus({ preventScroll: true });
+    });
+  }
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "glass border-b border-outline-variant/10 shadow-ambient"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
-        <Link
-          href="/"
-          onClick={() => {
-            setActiveSection("hero");
-            setMobileOpen(false);
-          }}
-          className="font-display text-on-surface text-lg font-extrabold tracking-tight"
-        >
-          DST<span className="text-primary">.</span>
-        </Link>
-
-        {/* Desktop links */}
-        <div className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => {
-            const isActive = isHomePage && activeSection === link.sectionId;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setActiveSection(link.sectionId)}
-                className={`relative font-sans text-[0.75rem] font-bold uppercase tracking-[0.15em] transition-colors ${
-                  isActive
-                    ? "text-primary"
-                    : "text-on-surface-variant hover:text-on-surface"
-                }`}
-              >
-                {link.label}
-                {isActive && (
-                  <span className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
-                )}
-              </Link>
-            );
-          })}
-          <button
-            onClick={openContactModal}
-            className="bg-gradient-primary text-on-primary rounded-full px-5 py-2 font-sans text-[0.75rem] font-bold tracking-wide transition-all hover:brightness-105 active:scale-95"
-          >
-            Get in Touch
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
+      <div className="portfolio-shell nav-inner">
+        <Link className="wordmark" href={isHome ? "#hero" : "/#hero"} onClick={() => focusSection("hero")} aria-label="Diptesh Shahi Thakuri, home">DST<span>.</span></Link>
+        <nav id="site-navigation" className="nav-links" aria-label="Main navigation" data-open={open}>
+          {sections.map(([id, label]) => (
+            <Link key={id} href={isHome ? `#${id}` : `/#${id}`} onClick={() => focusSection(id)}
+              aria-current={isHome && active === id ? "location" : !isHome && pathname.startsWith("/projects/") && id === "projects" ? "true" : undefined}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <button type="button" className="icon-button theme-toggle" onClick={toggleTheme} aria-label="Toggle light and dark mode">
+            <svg className="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20.5 15.4A8.7 8.7 0 0 1 8.6 3.5a8.8 8.8 0 1 0 11.9 11.9Z" /></svg>
+            <svg className="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="4" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" /></svg>
+          </button>
+          <ContactButton className="button button-secondary header-contact">Contact</ContactButton>
+          <button ref={menuButton} type="button" className="icon-button menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={open ? "m6 6 12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} /></svg>
           </button>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="text-on-surface md:hidden"
-          aria-label="Toggle menu"
-        >
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            {mobileOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
       </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="glass border-t border-outline-variant/10 md:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-8 py-4">
-            {NAV_LINKS.map((link) => {
-              const isActive = isHomePage && activeSection === link.sectionId;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => {
-                    setActiveSection(link.sectionId);
-                    setMobileOpen(false);
-                  }}
-                  className={`rounded-lg px-4 py-3 font-sans text-sm font-semibold transition-colors ${
-                    isActive
-                      ? "bg-primary/5 text-primary"
-                      : "text-on-surface-variant hover:bg-surface-container-low"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-            <button
-              onClick={() => { openContactModal(); setMobileOpen(false); }}
-              className="bg-gradient-primary text-on-primary mt-2 rounded-full px-5 py-3 text-center font-sans text-sm font-bold tracking-wide"
-            >
-              Get in Touch
-            </button>
-          </div>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 }

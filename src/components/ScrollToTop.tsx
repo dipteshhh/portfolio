@@ -14,7 +14,7 @@ export default function ScrollToTop() {
   }, []);
 
   const handleClick = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
 
     if (pathname === "/" && window.location.hash) {
       window.history.replaceState(
@@ -29,7 +29,9 @@ export default function ScrollToTop() {
     <button
       onClick={handleClick}
       aria-label="Scroll to top"
-      className={`fixed bottom-8 right-8 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg transition-all duration-300 hover:brightness-110 active:scale-90 ${
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
+      className={`back-to-top fixed bottom-8 right-8 z-40 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:brightness-110 active:scale-90 ${
         show
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

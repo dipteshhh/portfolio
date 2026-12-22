@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -11,6 +12,12 @@ export function generateStaticParams() {
   return PROJECTS_DATA.map((project) => ({
     slug: project.slug,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const project = PROJECTS_DATA.find((item) => item.slug === slug);
+  return project ? { title: `${project.title} | Diptesh Shahi Thakuri`, description: project.description } : {};
 }
 
 const LEARNEASE_CHART = `flowchart LR
@@ -224,7 +231,7 @@ function LearnEaseArchitectureFallback() {
   const sections = [
     {
       title: "Client / Browser",
-      tone: "border-primary/30 bg-white/70",
+      tone: "border-primary/30 bg-surface",
       items: ["Next.js App Router UI", "Document Upload + Status Polling"],
     },
     {
@@ -251,7 +258,7 @@ function LearnEaseArchitectureFallback() {
     },
     {
       title: "External Service",
-      tone: "border-on-surface/20 bg-on-surface text-white",
+      tone: "border-primary/30 bg-surface-container-high",
       items: ["OpenAI API", "Strict JSON Grounding"],
     },
   ];
@@ -266,7 +273,7 @@ function LearnEaseArchitectureFallback() {
   ];
 
   return (
-    <div className="rounded-xl border border-outline-variant/30 bg-white/60 p-6 shadow-[0_20px_40px_rgba(27,28,28,0.04)]">
+    <div className="rounded-xl border border-outline-variant/30 bg-surface p-4">
       <div className="grid gap-4 xl:grid-cols-5">
         {sections.map((section) => (
           <div
@@ -320,12 +327,12 @@ function DelightDiningArchitectureFallback() {
   const sections = [
     {
       title: "Public Experience",
-      tone: "border-primary/30 bg-white/70",
+      tone: "border-primary/30 bg-surface",
       items: ["Home + Menu", "Reservations + Catering", "Cart + Checkout"],
     },
     {
       title: "Admin Operations",
-      tone: "border-primary/30 bg-white/70",
+      tone: "border-primary/30 bg-surface",
       items: ["Protected Dashboard", "Menu + Reservation Managers", "Orders + Catering Workflows"],
     },
     {
@@ -344,7 +351,7 @@ function DelightDiningArchitectureFallback() {
     },
     {
       title: "Fallback + Notifications",
-      tone: "border-on-surface/20 bg-on-surface text-white",
+      tone: "border-primary/30 bg-surface-container-high",
       items: ["Demo-mode localStorage path", "Edge function email trigger", "Resend delivery"],
     },
   ];
@@ -359,7 +366,7 @@ function DelightDiningArchitectureFallback() {
   ];
 
   return (
-    <div className="rounded-xl border border-outline-variant/30 bg-white/60 p-6 shadow-[0_20px_40px_rgba(27,28,28,0.04)]">
+    <div className="rounded-xl border border-outline-variant/30 bg-surface p-4">
       <div className="grid gap-4 xl:grid-cols-5">
         {sections.map((section) => (
           <div
@@ -413,7 +420,7 @@ function RailaAiChatArchitectureFallback() {
   const sections = [
     {
       title: "Client UI",
-      tone: "border-primary/30 bg-white/70",
+      tone: "border-primary/30 bg-surface",
       items: ["Sidebar + ChatRoom", "InviteGate + AdminPanel", "Search / replies / reactions"],
     },
     {
@@ -433,7 +440,7 @@ function RailaAiChatArchitectureFallback() {
     },
     {
       title: "External AI",
-      tone: "border-on-surface/20 bg-on-surface text-white",
+      tone: "border-primary/30 bg-surface-container-high",
       items: ["Gemini API", "No client-side secrets"],
     },
   ];
@@ -448,7 +455,7 @@ function RailaAiChatArchitectureFallback() {
   ];
 
   return (
-    <div className="rounded-xl border border-outline-variant/30 bg-white/60 p-6 shadow-[0_20px_40px_rgba(27,28,28,0.04)]">
+    <div className="rounded-xl border border-outline-variant/30 bg-surface p-4">
       <div className="grid gap-4 xl:grid-cols-5">
         {sections.map((section) => (
           <div
@@ -502,7 +509,7 @@ function AiResumeAnalyzerArchitectureFallback() {
   const sections = [
     {
       title: "Client Input",
-      tone: "border-primary/30 bg-white/70",
+      tone: "border-primary/30 bg-surface",
       items: ["Resume upload", "Job description entry", "Structured analysis results"],
     },
     {
@@ -522,7 +529,7 @@ function AiResumeAnalyzerArchitectureFallback() {
     },
     {
       title: "NLP Tooling",
-      tone: "border-on-surface/20 bg-on-surface text-white",
+      tone: "border-primary/30 bg-surface-container-high",
       items: ["spaCy + NLTK", "LanguageTool", "Transformers + skillNer"],
     },
   ];
@@ -537,7 +544,7 @@ function AiResumeAnalyzerArchitectureFallback() {
   ];
 
   return (
-    <div className="rounded-xl border border-outline-variant/30 bg-white/60 p-6 shadow-[0_20px_40px_rgba(27,28,28,0.04)]">
+    <div className="rounded-xl border border-outline-variant/30 bg-surface p-4">
       <div className="grid gap-4 xl:grid-cols-5">
         {sections.map((section) => (
           <div
@@ -599,7 +606,7 @@ function ProjectSidebarAction(props: {
         href={props.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 text-primary transition-opacity hover:opacity-80"
+        className="flex items-center gap-2 text-primary underline-offset-4 hover:underline"
       >
         {props.icon}
         {props.label}
@@ -613,10 +620,10 @@ function ProjectSidebarAction(props: {
 
   return (
     <div className="flex items-start gap-3 text-on-surface-variant">
-      <div className="mt-0.5 shrink-0 opacity-70">{props.icon}</div>
+      <div className="mt-0.5 shrink-0" aria-hidden="true">{props.icon}</div>
       <div className="space-y-1">
         <div className="text-on-surface text-sm font-semibold">{props.label}</div>
-        <p className="max-w-xs text-xs font-medium leading-relaxed opacity-80">
+        <p className="max-w-xs text-sm font-medium leading-relaxed">
           {props.note}
         </p>
       </div>
@@ -637,12 +644,12 @@ export default async function ProjectCaseStudy(props: {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-8 pb-32 pt-32 md:px-8">
+    <main id="main-content" className="portfolio-shell pb-24 pt-12 md:pt-20">
       {/* Minimalist Header */}
-      <header className="mb-20">
+      <header className="mb-10">
         <div className="mb-6 flex items-center gap-2">
           <Link
-            href="/"
+            href="/#projects"
             className="font-sans text-on-surface-variant hover:text-primary flex items-center gap-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] transition-colors"
           >
             <svg
@@ -658,9 +665,9 @@ export default async function ProjectCaseStudy(props: {
                 d="M15 19l-7-7 7-7"
               />
             </svg>
-            Back to Home
+            Software Projects
           </Link>
-          <span className="text-on-surface-variant opacity-50">/</span>
+          <span className="text-on-surface-variant" aria-hidden="true">/</span>
           <span className="bg-surface-container-highest font-sans text-primary rounded-sm px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.2em]">
             Case Study
           </span>
@@ -668,13 +675,13 @@ export default async function ProjectCaseStudy(props: {
         <h1 className="font-display text-on-surface mb-8 text-5xl font-extrabold leading-[1.1] tracking-tighter md:text-7xl">
           {project.title.replace(/\s*\(.*?\)\s*/g, "")}
         </h1>
-        <p className="font-sans text-on-surface-variant max-w-2xl text-xl font-light leading-relaxed">
+        <p className="max-w-2xl text-lg font-medium leading-relaxed text-on-surface md:text-xl">
           {project.description}
         </p>
       </header>
 
       {/* Visual Anchor Placeholder (No-Line surface) */}
-      <div className="mb-32">
+      <div className="mb-14">
         <div className="bg-surface-container-low group relative aspect-video w-full overflow-hidden rounded-xl md:h-[500px] md:aspect-auto">
           {project.imageSrc ? (
             <Image
@@ -695,9 +702,9 @@ export default async function ProjectCaseStudy(props: {
       </div>
 
       {/* Content Grid */}
-      <article className="grid grid-cols-1 items-start gap-16 md:grid-cols-12">
+      <article className="grid grid-cols-1 items-start gap-10 md:grid-cols-12">
         {/* Sticky Sidebar Meta Panel */}
-        <aside className="order-2 space-y-12 md:order-1 md:col-span-4 md:sticky md:top-32">
+        <aside className="md:col-span-4 md:sticky md:top-24">
           <div className="bg-surface-container-low rounded-xl p-8">
             <h4 className="font-sans text-on-surface-variant mb-6 text-[0.7rem] font-bold uppercase tracking-widest">
               Technical Stack
@@ -759,7 +766,7 @@ export default async function ProjectCaseStudy(props: {
         </aside>
 
         {/* Main Long-form Content Column */}
-        <div className="font-sans order-1 space-y-24 md:order-2 md:col-span-8">
+        <div className="font-sans min-w-0 space-y-16 md:col-span-8">
           {/* Section: Overview */}
           <section>
             <h2 className="font-display text-on-surface mb-8 text-3xl font-bold tracking-tight">
@@ -767,6 +774,7 @@ export default async function ProjectCaseStudy(props: {
             </h2>
             <div className="text-on-surface-variant space-y-6 leading-relaxed whitespace-pre-line">
               <p>{project.executiveSummary}</p>
+              {project.slug === "learn-ease" && <Link className="text-link" href="/#research">Explore the LearnEase evaluation <span aria-hidden="true">→</span></Link>}
             </div>
           </section>
 
@@ -807,13 +815,7 @@ export default async function ProjectCaseStudy(props: {
                   fallback={<AiResumeAnalyzerArchitectureFallback />}
                 />
               </div>
-            ) : (
-              <div className="bg-surface-container-low flex h-64 items-center justify-center rounded-xl p-12 text-center">
-                <p className="text-on-surface-variant font-mono text-sm font-bold uppercase tracking-widest opacity-60">
-                  [ Diagram Placeholder ]
-                </p>
-              </div>
-            )}
+            ) : null}
           </section>
 
           {/* Section: Technical Decisions */}
