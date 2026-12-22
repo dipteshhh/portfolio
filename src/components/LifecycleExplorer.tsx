@@ -1,11 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { lifecycleNodes } from "@/data/iam";
+import { directoryNodes, lifecycleNodes } from "@/data/iam";
+
+const scenarios = [
+  { name: "Oracle offboarding", instruction: "Trace an HR termination through the Oracle leaver workflow.", stages: lifecycleNodes },
+  { name: "Active Directory via LDAPS", instruction: "Trace how directory access reaches IdentityIQ for review.", stages: directoryNodes },
+];
 
 export default function LifecycleExplorer() {
   const [selected, setSelected] = useState(0);
-  const node = lifecycleNodes[selected];
+  const [activeScenario, setActiveScenario] = useState(0);
+  const { instruction, stages } = scenarios[activeScenario];
+  const node = stages[selected];
 
   return (
     <figure className="architecture" aria-labelledby="architecture-title">
@@ -16,9 +23,19 @@ export default function LifecycleExplorer() {
         </div>
         <span className="chip">Independent lab</span>
       </figcaption>
-      <p className="architecture-instruction">Select a stage to trace an offboarding event.</p>
-      <ol className="architecture-flow">
-        {lifecycleNodes.map((stage, index) => (
+      <div className="architecture-scenarios" role="group" aria-label="Architecture scenario">
+        {scenarios.map((scenario, index) => (
+          <button key={scenario.name} type="button" aria-pressed={activeScenario === index} aria-controls="architecture-stages architecture-detail" onClick={() => {
+            if (index !== activeScenario) {
+              setActiveScenario(index);
+              setSelected(0);
+            }
+          }}>{scenario.name}</button>
+        ))}
+      </div>
+      <p className="architecture-instruction">{instruction}</p>
+      <ol className="architecture-flow" id="architecture-stages">
+        {stages.map((stage, index) => (
           <li key={stage.name}>
             {index > 0 && <span className="flow-arrow" aria-hidden="true" />}
             <button
