@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LifecycleExplorer from "./LifecycleExplorer";
-import { profile } from "@/data/profile";
+import { microsoftAdCredential, profile } from "@/data/profile";
 
 export default function Hero() {
   return (
@@ -16,7 +16,12 @@ export default function Hero() {
             <div className="hero-actions">
               <a className="button button-primary" href="#labs">Explore technical labs <span aria-hidden="true">↓</span></a>
               <Link className="button button-secondary" href="/resume">View résumé</Link>
+              <a className="button button-secondary" href={profile.resumePdf} download>Download résumé (PDF)</a>
             </div>
+            <a className="hero-credential" href={microsoftAdCredential.href}>
+              <span className="eyebrow">Microsoft Applied Skills · APL-1008</span>
+              <strong>{microsoftAdCredential.title} <span aria-hidden="true">↗</span></strong>
+            </a>
           </div>
           <aside className="hero-aside" aria-label="Professional focus">
             <p className="eyebrow"><span className="signal-dot" /> {profile.location}</p>

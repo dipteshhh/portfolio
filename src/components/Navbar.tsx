@@ -20,12 +20,20 @@ export default function Navbar() {
   const [active, setActive] = useState("hero");
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const anchorTarget = useRef<string | null>(null);
 
   useEffect(() => {
     if (!isHome) return;
     let frame = 0;
+    let cancelled = false;
     const update = () => {
       frame = 0;
+      const target = anchorTarget.current;
+      if (target) {
+        const top = document.getElementById(target)?.getBoundingClientRect().top;
+        if (top !== undefined && top > 112) return;
+        anchorTarget.current = null;
+      }
       let section = "hero";
       for (const [id] of sections) {
         const element = document.getElementById(id);
@@ -34,13 +42,39 @@ export default function Navbar() {
       setActive(section);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    schedule();
+    function followHash() {
+      if (cancelled) return;
+      const id = window.location.hash.slice(1);
+      if (!sections.some(([sectionId]) => sectionId === id)) {
+        anchorTarget.current = null;
+        schedule();
+        return;
+      }
+      anchorTarget.current = id;
+      setActive(id);
+    }
+    function releaseAnchor() {
+      if (!anchorTarget.current) return;
+      anchorTarget.current = null;
+      schedule();
+    }
+    queueMicrotask(followHash);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", followHash);
+    window.addEventListener("wheel", releaseAnchor, { passive: true });
+    window.addEventListener("touchmove", releaseAnchor, { passive: true });
+    window.addEventListener("scrollend", releaseAnchor);
     return () => {
+      cancelled = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", followHash);
+      window.removeEventListener("wheel", releaseAnchor);
+      window.removeEventListener("touchmove", releaseAnchor);
+      window.removeEventListener("scrollend", releaseAnchor);
+      anchorTarget.current = null;
     };
   }, [isHome]);
 
@@ -54,6 +88,8 @@ export default function Navbar() {
   function focusSection(id: string) {
     setOpen(false);
     if (!isHome) return;
+    anchorTarget.current = id;
+    setActive(id);
     requestAnimationFrame(() => {
       const heading = document.getElementById(id)?.querySelector<HTMLElement>("h1, h2");
       heading?.setAttribute("tabindex", "-1");
