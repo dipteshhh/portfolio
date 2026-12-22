@@ -16,7 +16,7 @@ const MERMAID_CONFIG = {
   deterministicIds: true,
   fontFamily: "Inter, sans-serif",
   themeVariables: {
-    background: "transparent",
+    background: "#f8fbff",
     primaryColor: "#0059bb",
     primaryBorderColor: "#0070ea",
     primaryTextColor: "#ffffff",
@@ -173,6 +173,7 @@ export default function MermaidDiagram({
       <div
         ref={containerRef}
         aria-label="System architecture diagram"
+        aria-hidden={!isReady}
         className={`mx-auto w-full min-w-[860px] max-w-[1120px] items-center justify-center px-6 py-4 outline-none ${
           isReady ? "flex" : "pointer-events-none absolute inset-0 opacity-0"
         }`}
@@ -180,7 +181,7 @@ export default function MermaidDiagram({
       {!isReady && fallback}
       {error && !fallback && (
         <div className="py-4 text-center">
-          <p className="font-sans text-[0.65rem] font-bold uppercase tracking-widest text-on-surface-variant opacity-50">
+          <p className="font-sans text-[0.65rem] font-bold uppercase tracking-widest text-on-surface-variant">
             [ Diagram Failed to Render ]
           </p>
         </div>

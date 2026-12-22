@@ -18,15 +18,15 @@ export interface Project {
 export const PROJECTS_DATA: Project[] = [
   {
     slug: "learn-ease",
-    title: "LearnEase (Senior Design)",
+    title: "LearnEase (Senior Design & Research)",
     description: "Accessibility-first document understanding web application that transforms dense academic content into structured, traceable study guides to reduce cognitive load.",
     focus: "Backend validation pipelines, structured JSON generation, and strict grounding enforcement using LLMs.",
     techStack: ["Node.js", "TypeScript", "Express", "SQLite", "OpenAI API"],
     imageSrc: "/covers/learn-ease-cover.svg",
     imageAlt: "Custom LearnEase cover showing document upload, study guide generation, and quiz panels",
     codeUrl: "https://github.com/dipteshhh/senior-design-LearnEase",
-    liveAvailabilityNote: "Live demo not deployed yet. This will be updated once the app is publicly hosted.",
-    executiveSummary: "LearnEase is an accessibility-first document understanding platform designed to reduce cognitive load for students. It ingests dense academic PDFs and DOCX files to automatically generate structured study guides and lecture-specific quizzes. To ensure academic integrity and reliability, the system employs strict anti-solver guardrails, content-hash deduplication, and rigorous LLM grounding pipelines.",
+    liveAvailabilityNote: "The previous public demo is currently unavailable.",
+    executiveSummary: "I built LearnEase end to end, from the senior design application through the Summer 2026 research continuation. It turns academic PDFs and DOCX files into structured Study Briefs with traceable evidence, lecture quizzes and safeguards against solving graded work.\n\nThe research continuation added exact source-evidence checks, browser narration and eligible lecture Visual Notes. A five-student formative usability study informed the redesign and a draft ASEE manuscript with faculty supervision and coauthors.",
     systemArchitecture: "The application operates on a two-service monorepo architecture featuring a Next.js App Router frontend and a single-replica Express/TypeScript backend. Authentication is handled via Google ID token verification yielding an HMAC-signed session cookie. SQLite acts as the central system of record for user metadata, per-flow statuses, and cached LLM outputs. To optimize performance, original documents and extracted text are encrypted and stored directly on disk rather than embedded in the DB. The frontend utilizes a polling mechanism to retrieve asynchronously processed study guides once backend generation is complete.",
     technicalDeepDive: "Standard long-polling or heavy message queues (like Redis) were overkill and violated our single-replica constraint. Instead, generation flows are launched from API handlers and continue asynchronously inside the Node process after returning a 202 Accepted status. Because backend restarts would orphan these tasks, I engineered a startup recovery sequence that sweeps SQLite for interrupted flows and automatically resumes processing. Furthermore, to prevent the AI from hallucinating, the generation pipeline is heavily constrained. A pre-classifier gate evaluates the prompt, and the generation service forces the LLM to output strictly formatted JSON that includes mandatory citation and quote grounding requirements, ensuring the output is tied directly to the uploaded lecture material."
   },

@@ -3,26 +3,21 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Research from "@/components/Research";
 import Footer from "@/components/Footer";
-import HomeScrollManager from "@/components/HomeScrollManager";
+import TechnicalLabs from "@/components/TechnicalLabs";
+import Credentials from "@/components/Credentials";
 
 export default function Home() {
   return (
-    <main className="w-full">
-      <HomeScrollManager />
-
-      <div id="hero" className="home-anchor mx-auto max-w-7xl px-8 pb-24 pt-32">
+    <>
+      <main id="main-content" className="w-full">
         <Hero />
-      </div>
-
-      <Experience />
-
-      <Projects />
-
-      <div className="mt-16">
+        <TechnicalLabs />
+        <Projects />
+        <Experience />
+        <Credentials />
         <Research />
-      </div>
-
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

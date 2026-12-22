@@ -1,26 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import ContactModal from "@/components/ContactModal";
 import ScrollToTop from "@/components/ScrollToTop";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Diptesh Shahi Thakuri | IAM and IT Support",
+  title: "Diptesh Shahi Thakuri | Identity & Access Management",
   description:
-    "University of Toledo computer science graduate with hands-on SailPoint IdentityIQ and Active Directory labs, software projects and applied AI research.",
+    "University of Toledo computer science graduate focused on identity and access management, with SailPoint IdentityIQ, Active Directory and IT support experience.",
 };
 
 export default function RootLayout({
@@ -32,9 +19,12 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      className="h-full antialiased"
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans bg-surface text-on-surface">
+        <script dangerouslySetInnerHTML={{ __html: "try{var theme=localStorage.getItem('portfolio-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch{}" }} />
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <Navbar />
         {children}
         <ContactModal />
