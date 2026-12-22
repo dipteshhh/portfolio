@@ -18,9 +18,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Diptesh Shahi Thakuri | Software Engineer",
+  title: "Diptesh Shahi Thakuri | IAM and IT Support",
   description:
-    "New-grad software engineer interested in software, AI, data, and systems roles.",
+    "University of Toledo computer science graduate with hands-on SailPoint IdentityIQ and Active Directory labs, software projects and applied AI research.",
 };
 
 export default function RootLayout({

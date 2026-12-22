@@ -19,8 +19,7 @@ export default function Footer() {
             Let&apos;s build something together.
           </h2>
           <p className="max-w-lg font-sans text-on-primary/80 leading-relaxed">
-            Open to software engineering, AI, data, and systems-focused new
-            graduate roles. Let&apos;s connect.
+            I’m looking for entry-level roles in identity and access management, IT support and software engineering.
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <ContactButton className="rounded-full bg-white px-8 py-4 font-sans text-sm font-bold tracking-wide text-primary transition-all hover:shadow-lg hover:shadow-white/20 active:scale-95">
