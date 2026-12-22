@@ -11,6 +11,7 @@ export const iamLinks = {
   ad: `${docs}/active-directory/README.md`,
   adArchitecture: `${docs}/active-directory/architecture.md`,
   adTests: `${docs}/active-directory/validation.md`,
+  ldaps: `${docs}/active-directory/identityiq-ldaps.md`,
   entra: `${docs}/sailpoint-identityiq/applications/entra-id/README.md`,
 };
 

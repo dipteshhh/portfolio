@@ -22,14 +22,14 @@ const labs = [
     links: [["AD architecture", iamLinks.adArchitecture], ["Access and resilience checks", iamLinks.adTests]],
   },
   {
-    title: "Directory Integration",
-    category: "Résumé-reported exercise",
-    summary: "Connect IdentityIQ to Active Directory over LDAPS and validate identity matching after aggregation.",
+    title: "Northstar Directory Integration",
+    category: "Independent lab · Dec 2026",
+    summary: "A simulated leaver had a disabled Oracle account but an active AD account that still belonged to an HR group. Reading directory access in IdentityIQ exposed the gap.",
     details: [
-      ["Implementation", "The résumé describes using an enterprise certificate authority, enrolling a controller certificate and resolving authentication and Java configuration issues."],
-      ["Verification", "The résumé reports hostname and certificate-chain checks and employee-ID matching after importing eight accounts and four groups. Public Northstar documentation still shows IIQ-to-AD and hybrid sync as planned for that lab."],
+      ["Implementation", "Connected IdentityIQ to Windows Server 2025 over LDAPS using an enterprise CA and a Java truststore for Tomcat. Resolved bind and Java module-access errors that interrupted aggregation."],
+      ["Verification", "The lab write-up reports eight accounts and four groups imported, with one HR employee-ID match and its group membership checked. These are owner-reported observations. AD provisioning and automated removal remain planned."],
     ],
-    links: [["Public lab status", iamLinks.status]],
+    links: [["Read the LDAPS case study", iamLinks.ldaps]],
   },
   {
     title: "Microsoft Entra ID",

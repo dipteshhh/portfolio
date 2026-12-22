@@ -11,7 +11,7 @@ export default function Hero() {
             <p className="eyebrow hero-name">{profile.name}</p>
             <h1 id="home-title">Identity &amp; Access<br className="hero-break" /> Management<span>.</span></h1>
             <p className="hero-summary">
-              Computer science graduate building identity lifecycle automation, administering Active Directory in the lab, and supporting users through technical issues.
+              University of Toledo computer science graduate. I build identity lifecycle workflows in SailPoint IdentityIQ, administer Active Directory in the lab, and help users troubleshoot technical issues.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#labs">Explore technical labs <span aria-hidden="true">↓</span></a>

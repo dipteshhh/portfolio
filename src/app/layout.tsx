@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Diptesh Shahi Thakuri | Identity & Access Management",
   description:
-    "Identity lifecycle labs, Active Directory, technical support and software engineering by Diptesh Shahi Thakuri.",
+    "University of Toledo computer science graduate focused on identity and access management, with SailPoint IdentityIQ, Active Directory and IT support experience.",
 };
 
 export default function RootLayout({
