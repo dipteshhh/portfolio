@@ -9,9 +9,9 @@ export const profile = {
 
 export const experience = [
   {
-    kind: "Volunteer technical support",
+    kind: "IT Support Associate",
     organization: "IME Life Insurance",
-    period: "Since 2021",
+    period: "Nov 2021 – Aug 2022",
     description: "Helped users resolve computer, printer, Wi-Fi and email issues via AnyDesk and guided them through web-based registration and licensing platforms.",
   },
   {
